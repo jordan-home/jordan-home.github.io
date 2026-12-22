@@ -1,4 +1,5 @@
 ---
+import ReadingStart from '../components/ReadingStart.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import { getCollection } from 'astro:content';
@@ -121,6 +122,7 @@ const coverMap: Record<string, string> = {
       <a href="/contact" class="btn btn--primary">写信给我</a>
     </div>
   </section>
+  <div class="container"><ReadingStart /></div>
 </BaseLayout>
 
 <style>
