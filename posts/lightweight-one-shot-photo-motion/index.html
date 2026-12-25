@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-37fxchfa> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="从宠物日记里的窗边暖光出发，用一次性 CSS 动画、可见区域触发和静态兜底保留照片原貌，并解释何时该选视频。"><meta name="theme-color" content="#F5EFE0"><link rel="icon" type="image/png" href="/favicon.png"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://jordan-home.github.io/posts/lightweight-one-shot-photo-motion/"><title>让一张照片活起来，不一定要让它动：一次 CSS 轻量动效实战 · Jordan の Words</title><!-- JSON-LD: Person schema（站点作者信息） --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jordan","url":"https://jordan-home.github.io/","description":"Jordan 的个人站点 — 记录技术、文学、哲学、AI 与生活的痕迹。","knowsAbout":["Web Development","AI","Writing","Psychology","Design"],"sameAs":["https://github.com/jordan-home","https://www.sweet-novel.net","https://petmona.app"]}</script><!-- 字体：衬线中文 + 衬线英文 + 题花 --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Ma+Shan+Zheng&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet"><!-- 主题持久化（避免闪烁） --><script>
+      (function () {
+        const t = localStorage.getItem('theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script><!-- Open Graph --><meta property="og:title" content="让一张照片活起来，不一定要让它动：一次 CSS 轻量动效实战 · Jordan の Words"><meta property="og:description" content="从宠物日记里的窗边暖光出发，用一次性 CSS 动画、可见区域触发和静态兜底保留照片原貌，并解释何时该选视频。"><meta property="og:image" content="https://jordan-home.github.io/illustrations/hero-shanhui.webp"><meta property="og:type" content="website"><meta property="og:url" content="https://jordan-home.github.io/posts/lightweight-one-shot-photo-motion/"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="让一张照片活起来，不一定要让它动：一次 CSS 轻量动效实战 · Jordan の Words"><meta name="twitter:description" content="从宠物日记里的窗边暖光出发，用一次性 CSS 动画、可见区域触发和静态兜底保留照片原貌，并解释何时该选视频。"><meta name="twitter:image" content="https://jordan-home.github.io/illustrations/hero-shanhui.webp"><link rel="stylesheet" href="/assets/about.n2tu8J8j.css">
+<style>.post[data-astro-cid-egg7nqdx]{padding:var(--sp-8) 0}.post__head[data-astro-cid-egg7nqdx]{text-align:center;margin-bottom:var(--sp-7)}.post__meta[data-astro-cid-egg7nqdx]{display:flex;gap:var(--sp-4);justify-content:center;font-size:var(--fs-xs);color:var(--ink-fade);margin:0 0 var(--sp-5)}.post__cat[data-astro-cid-egg7nqdx]{padding:2px 10px;background:var(--cinnabar);color:var(--paper);border-radius:var(--r-sm)}.post__title[data-astro-cid-egg7nqdx]{font-size:var(--fs-3xl);margin:0 0 var(--sp-4);line-height:var(--lh-snug)}.post__desc[data-astro-cid-egg7nqdx]{font-size:var(--fs-md);color:var(--ink-soft);line-height:var(--lh-loose);margin:0 0 var(--sp-5);font-style:italic}.post__rule[data-astro-cid-egg7nqdx]{width:80px;height:28px;border:0;background:url(/illustrations/divider-bamboo.svg) no-repeat center / contain;margin:var(--sp-6) auto 0}.post__tags[data-astro-cid-egg7nqdx]{margin-top:var(--sp-7);display:flex;flex-wrap:wrap;gap:var(--sp-2)}.post__tags[data-astro-cid-egg7nqdx] .tag[data-astro-cid-egg7nqdx]{font-size:var(--fs-xs);padding:4px 12px;background:var(--paper-warm);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink-soft)}.post-nav[data-astro-cid-egg7nqdx]{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-top:var(--sp-7);padding-top:var(--sp-7);border-top:1px solid var(--line)}.post-nav__link[data-astro-cid-egg7nqdx]{display:block;padding:var(--sp-4);background:var(--paper-warm);border:1px solid var(--line);border-radius:var(--r-md);color:var(--ink);transition:all var(--dur-fast) var(--ease-soft)}.post-nav__link[data-astro-cid-egg7nqdx]:hover{border-color:var(--cinnabar);background:var(--paper)}.post-nav__link--next[data-astro-cid-egg7nqdx]{text-align:right}.post-nav__kicker[data-astro-cid-egg7nqdx]{display:block;font-size:var(--fs-xs);color:var(--ink-fade);margin-bottom:var(--sp-2)}.post-nav__title[data-astro-cid-egg7nqdx]{display:block;font-size:var(--fs-base);font-weight:500}@media(max-width:860px){.post__title[data-astro-cid-egg7nqdx]{font-size:var(--fs-2xl)}.post__body[data-astro-cid-egg7nqdx] h2{font-size:var(--fs-lg)}.post__body[data-astro-cid-egg7nqdx] h3{font-size:var(--fs-md)}.post__desc[data-astro-cid-egg7nqdx]{font-size:var(--fs-base)}}@media(max-width:640px){.post[data-astro-cid-egg7nqdx]{padding:var(--sp-6) 0}.post__head[data-astro-cid-egg7nqdx]{margin-bottom:var(--sp-5)}.post__title[data-astro-cid-egg7nqdx]{font-size:var(--fs-xl)}.post__meta[data-astro-cid-egg7nqdx]{flex-wrap:wrap;gap:var(--sp-2)}.post-nav[data-astro-cid-egg7nqdx]{grid-template-columns:1fr}.post__body[data-astro-cid-egg7nqdx] pre{font-size:var(--fs-xs);padding:var(--sp-4)}}@media(max-width:480px){.post__title[data-astro-cid-egg7nqdx]{font-size:var(--fs-lg)}.post__rule[data-astro-cid-egg7nqdx]{width:60px;height:20px;margin-top:var(--sp-5)}.post__body[data-astro-cid-egg7nqdx] blockquote{padding:var(--sp-3) var(--sp-4)}}
+</style></head> <body data-astro-cid-37fxchfa> <a class="skip-link" href="#main" data-astro-cid-37fxchfa>跳到正文</a> <header class="site-header" data-astro-cid-37fxchfa> <div class="container site-header__inner" data-astro-cid-37fxchfa> <a href="/" class="brand" aria-label="Jordan の Words" data-astro-cid-37fxchfa> <img src="/illustrations/seal-red.webp" alt="" class="brand__seal" width="36" height="36" data-astro-cid-37fxchfa> <span class="brand__name" data-astro-cid-37fxchfa>Jordan <span class="brand__name-aux" data-astro-cid-37fxchfa>の</span> Words</span> </a> <nav class="nav" aria-label="主导航" data-astro-cid-37fxchfa> <ul data-astro-cid-37fxchfa> <li data-astro-cid-37fxchfa> <a href="/" class="nav__link" data-astro-cid-37fxchfa> 首页 </a> </li><li data-astro-cid-37fxchfa> <a href="/posts" class="nav__link is-active" data-astro-cid-37fxchfa> 文字 </a> </li><li data-astro-cid-37fxchfa> <a href="/projects" class="nav__link" data-astro-cid-37fxchfa> 作品 </a> </li><li data-astro-cid-37fxchfa> <a href="/about" class="nav__link" data-astro-cid-37fxchfa> 关于 </a> </li><li data-astro-cid-37fxchfa> <a href="/contact" class="nav__link" data-astro-cid-37fxchfa> 联系 </a> </li> </ul> </nav> <button class="theme-toggle" type="button" aria-label="切换主题" data-theme-toggle data-astro-cid-37fxchfa> <span class="theme-toggle__icon" data-theme-icon data-astro-cid-37fxchfa>☾</span> </button> </div> </header> <main id="main" data-astro-cid-37fxchfa>  <article class="post" data-astro-cid-egg7nqdx> <header class="post__head container" data-astro-cid-egg7nqdx> <p class="post__meta" data-astro-cid-egg7nqdx> <span class="post__cat" data-astro-cid-egg7nqdx>技术</span> <time datetime="2026-12-25T00:00:00.000Z" data-astro-cid-egg7nqdx>2026年12月25日</time> </p> <h1 class="post__title" data-astro-cid-egg7nqdx>让一张照片活起来，不一定要让它动：一次 CSS 轻量动效实战</h1> <p class="post__desc deco" data-astro-cid-egg7nqdx>从宠物日记里的窗边暖光出发，用一次性 CSS 动画、可见区域触发和静态兜底保留照片原貌，并解释何时该选视频。</p> <hr class="post__rule" data-astro-cid-egg7nqdx> </header> <div class="post__body prose-container prose" data-astro-cid-egg7nqdx> <p>宠物日记里有一张橘猫从门后探头的照片。猫没有摆姿势，门旁的阳光也恰到好处。做新版本时，我想让这幅画面多一点生活气息，却不一定要真的让猫眨眼。</p>
+<p>直接给整张照片做缩放、摇晃，门框也会跟着动，本来安静的画面反而变得不自然。于是留下猫和门框，只从左侧窗边借一缕光。这是 12 月 25 日在 <a href="https://petmona.app/">PetMona 首页</a> 的「A week with Juniper」小日记里上线的一次尝试。</p>
+<h2 id="先决定哪里值得动">先决定哪里值得动</h2>
+<p>不是每一幅插画都需要变成动画。动效如果是为了表达操作结果，可以非常直接，比如记下一个日记条目后轻轻盖一枚印章。如果只是装饰，它最好待在背景的位置，不和按钮、价格、阅读正文抢注意力。</p>
+<p>这个例子的原图宽高比是 3:2，日记照片的小窗口是 2:1。为了保留原来的构图和版面，调整的是一层额外的透明渐变，而不是图片像素本身。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>要表达什么</th><th>优先考虑</th></tr></thead><tbody><tr><td>窗边光线、印章、卡片翻开</td><td>CSS 或 SVG</td></tr><tr><td>原照片里动物的真实动作</td><td>有权使用的真实短视频</td></tr><tr><td>需要准确展示操作步骤</td><td>截取操作视频，允许暂停或重看</td></tr><tr><td>读文字、输入资料、完成付款</td><td>尽量减少无关运动</td></tr></tbody></table>
+<h2 id="一次光影怎样做到轻而且可退回">一次光影，怎样做到轻而且可退回？</h2>
+<p>基础版仍然是一张有宽高属性和替代文字的图片，容器事先留好空间。光影是覆盖在照片上的伪元素：限制在左侧墙面，只让它改变透明度和位置；结束时透明度回到零。</p>
+<p>下面是简化后的 CSS，实际项目还单独补了图片加载与可见性判断：</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#6F42C1">.journal-photo</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">  position</span><span style="color:#24292E">: </span><span style="color:#005CC5">relative</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">  aspect-ratio</span><span style="color:#24292E">: </span><span style="color:#005CC5">2</span><span style="color:#24292E"> / </span><span style="color:#005CC5">1</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">  overflow</span><span style="color:#24292E">: </span><span style="color:#005CC5">hidden</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">@media</span><span style="color:#24292E"> (prefers-reduced-motion: no-preference) {</span></span>
+<span class="line"><span style="color:#6F42C1">  .journal-photo</span><span style="color:#24292E">[</span><span style="color:#6F42C1">data-seen</span><span style="color:#D73A49">=</span><span style="color:#032F62">"true"</span><span style="color:#24292E">]</span><span style="color:#6F42C1">::after</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">    content</span><span style="color:#24292E">: </span><span style="color:#032F62">""</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">    position</span><span style="color:#24292E">: </span><span style="color:#005CC5">absolute</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">    inset</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">    pointer-events</span><span style="color:#24292E">: </span><span style="color:#005CC5">none</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">    background</span><span style="color:#24292E">: </span><span style="color:#005CC5">radial-gradient</span><span style="color:#24292E">(</span></span>
+<span class="line"><span style="color:#005CC5">      ellipse</span><span style="color:#D73A49"> at</span><span style="color:#005CC5"> 24</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 40</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">#ffdb9d55</span><span style="color:#24292E">, </span><span style="color:#005CC5">transparent</span><span style="color:#005CC5"> 40</span><span style="color:#D73A49">%</span></span>
+<span class="line"><span style="color:#24292E">    );</span></span>
+<span class="line"><span style="color:#005CC5">    clip-path</span><span style="color:#24292E">: </span><span style="color:#005CC5">inset</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#005CC5"> 62</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 0</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#005CC5">    opacity</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">    animation</span><span style="color:#24292E">: window-light </span><span style="color:#005CC5">4.2</span><span style="color:#D73A49">s</span><span style="color:#005CC5"> .25</span><span style="color:#D73A49">s</span><span style="color:#005CC5"> ease-in-out</span><span style="color:#005CC5"> 1</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">  }</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">@keyframes</span><span style="color:#E36209"> window-light</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6F42C1">  0%</span><span style="color:#24292E">, </span><span style="color:#6F42C1">100%</span><span style="color:#24292E"> { </span><span style="color:#005CC5">opacity</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#24292E">; </span><span style="color:#005CC5">transform</span><span style="color:#24292E">: </span><span style="color:#005CC5">translateX</span><span style="color:#24292E">(</span><span style="color:#005CC5">-6</span><span style="color:#D73A49">%</span><span style="color:#24292E">); }</span></span>
+<span class="line"><span style="color:#6F42C1">  45%</span><span style="color:#24292E"> { </span><span style="color:#005CC5">opacity</span><span style="color:#24292E">: </span><span style="color:#005CC5">.68</span><span style="color:#24292E">; </span><span style="color:#005CC5">transform</span><span style="color:#24292E">: </span><span style="color:#005CC5">translateX</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">); }</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre>
+<p>为什么不让它在打开网页时就开始播放？这张照片在首屏下面，打开网页时还看不到。实际实现用 IntersectionObserver 检查照片区域是否达到 50% 可见，再确认图片已加载；条件都满足后才设置一次 <code>data-seen</code>，随后解除观察。用户向下滚动后会看到光线缓慢掠过，停下来读文字时它就不再继续动。</p>
+<p>图片加载失败、浏览器不支持观察器，或者系统设置希望减少动态效果时，都不需要另一张替换图。静态图片本身就是基础版本，只是不出现光影。</p>
+<p>W3C 的<a href="https://www.w3.org/WAI/WCAG22/Techniques/css/C39">减少交互动效示例（C39）</a>也给了类似的渐进增强思路：先应用静态样式，仅在用户没有提出减少动画的偏好时启用动效。对于并列内容中自动播放、超过五秒的移动内容，<a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html">WCAG 2.2.2</a>还要求提供暂停、停止或隐藏机制（必要运动除外）。不能因为动画很短，就直接宣布整个页面完全符合无障碍标准。</p>
+<h2 id="哪些结果已经验证哪些还不知道">哪些结果已经验证，哪些还不知道？</h2>
+<p>本次没有新增图片、GIF、视频，不需要用户下载额外的动画素材；但 CSS 和少量触发逻辑仍然属于页面代码，也不能把它们的开销称作零。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>验收项</th><th>12 月 25 日结果</th></tr></thead><tbody><tr><td>图片尚未进入视口</td><td>不播放</td></tr><tr><td>滚动到照片，图片已加载</td><td>开始 4.2 秒动画</td></tr><tr><td>播放结束，滚动离开再回来</td><td>静态，未重复播放</td></tr><tr><td>原照片、替代文字及日记入口</td><td>保留</td></tr><tr><td>桌面 Chrome</td><td>已在正式页面验证</td></tr><tr><td>手机真机、系统减少动效开关</td><td>待实际测试</td></tr></tbody></table>
+<p>另外还对触发逻辑做了六种模拟场景：先可见后加载、先加载后可见、加载前滚走再返回、坏图、不支持观察器和组件卸载。这里的模拟测试是为了检查代码边界，不是手机真机测试的替代品。</p>
+<p><a href="https://web.dev/articles/animations-guide">web.dev 的动画性能指南</a>建议优先考虑 <code>transform</code> 和 <code>opacity</code>，因为反复改变布局或绘制属性可能让动画卡顿。这也是为什么此处没有每一帧改变图片的宽度、高度或位置来模拟猫移动。</p>
+<p>不过本次没有采集有效的前后 Core Web Vitals 对比，也没测出新增收入或转化，不能把验收通过写成加载速度、留存或销售增长已得到提升。</p>
+<h2 id="如果真的要让猫动起来呢">如果真的要让猫动起来呢？</h2>
+<p>真实动作或复杂画面是另一个问题。可以给一段短视频准备原图作为海报，等用户愿意播放时再加载。选择 GIF、WebM、MP4 还是动画 WebP，应比较同一种视觉质量下的实际文件大小和目标设备表现，而不是只看扩展名。</p>
+<p><a href="https://web.dev/articles/replace-gifs-with-videos">web.dev 的 GIF 视频化指南</a>展示了同一段动画从 GIF 转为 MP4、WebM 后体积可能显著下降的实例，但那个实例的大小不是所有动图都能达到的节省比例。没有动作必须播放在首页，也没有必要为了技术选型强行把一张照片做成 GIF。</p>
+<p>如果正在处理和图片有关的其他性能问题，我之前也记过<a href="/posts/one-cover-two-downloads">手机图片请求与分享封面并不是同一个下载</a>。</p>
+<p>我喜欢这次暖光在最后一点点退去的做法。打开日记，照片还是原来的照片，猫也依然站在门口。对这个页面而言，一缕光已经够了。</p> </div> <footer class="post__tags prose-container" data-astro-cid-egg7nqdx> <span class="tag" data-astro-cid-egg7nqdx>#独立站</span><span class="tag" data-astro-cid-egg7nqdx>#前端</span><span class="tag" data-astro-cid-egg7nqdx>#交互设计</span> </footer> </article> <nav class="post-nav container" data-astro-cid-egg7nqdx> <a href="/posts/redirect-migrate-old-game-urls" class="post-nav__link post-nav__link--prev" data-astro-cid-egg7nqdx> <span class="post-nav__kicker" data-astro-cid-egg7nqdx>← 上一篇</span> <span class="post-nav__title" data-astro-cid-egg7nqdx>网站换了地址，旧链接却断了：一次 301 重定向实战</span> </a>  </nav>  </main> <footer class="site-footer" data-astro-cid-37fxchfa> <div class="container site-footer__inner" data-astro-cid-37fxchfa> <p class="site-footer__sig deco" data-astro-cid-37fxchfa>每一个不曾起舞的日子，都是对生命的辜负</p> <p class="site-footer__meta fade" data-astro-cid-37fxchfa>© 2020 – 2026 Jordan · Built with Astro</p> <p class="site-footer__meta fade" data-astro-cid-37fxchfa> <a href="/contact" class="site-footer__contact" data-astro-cid-37fxchfa>联系 Jordan</a> </p> </div> </footer> <!-- 浮动联系按钮 --> <a href="/contact" class="contact-fab" aria-label="联系 Jordan" data-astro-cid-37fxchfa>
+✉
+</a> <script type="module">const c=document.querySelector("[data-theme-toggle]"),o=document.querySelector("[data-theme-icon]"),n=()=>{const t=document.documentElement.getAttribute("data-theme");o.textContent=t==="dark"?"☼":"☾"};n();c?.addEventListener("click",()=>{const e=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",e),localStorage.setItem("theme",e),n()});</script> </body> </html>  
