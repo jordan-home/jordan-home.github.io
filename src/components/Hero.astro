@@ -81,12 +81,16 @@
 
   .hero__art {
     position: relative;
+    width: 100%;
+    min-width: 0;
     max-width: 460px;
+    aspect-ratio: 1;
     margin: 0 auto;
   }
   .hero__art img:first-child {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: contain;
     border-radius: var(--r-md);
     box-shadow: var(--sh-2);
   }
