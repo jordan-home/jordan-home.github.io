@@ -293,6 +293,7 @@ p  { margin: 0 0 var(--sp-4); }
    Reduced motion
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
