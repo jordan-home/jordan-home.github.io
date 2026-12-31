@@ -1,26 +1,27 @@
-#!/usr/bin/env node
-/**
- * 给 dist/sitemap-0.xml 每个 url 追加 <lastmod>YYYY-MM-DD</lastmod>
- * 在 astro build 完成后由 npm run build 链式调用，确保 sitemap 已生成。
- */
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+// Only date article URLs from rendered editorial data. A rebuild isn't a revision.
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const sitemapPath = resolve(process.cwd(), 'dist/sitemap-0.xml');
-
-if (!existsSync(sitemapPath)) {
-  console.error(`[sitemap-lastmod] ${sitemapPath} not found — did astro build run?`);
-  process.exit(1);
-}
-
-const now = new Date().toISOString().slice(0, 10);
-const xml = readFileSync(sitemapPath, 'utf-8');
-
-const updated = xml.replace(
-  /<url>([\s\S]*?)<\/url>/g,
-  (_, body) => `<url>${body}<lastmod>${now}</lastmod></url>`
+const root = resolve('dist');
+const sitemap = resolve(root, 'sitemap-0.xml');
+let articles = 0;
+const xml = readFileSync(sitemap, 'utf8').replace(
+  /<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g,
+  (entry, href, extra) => {
+    const path = new URL(href).pathname;
+    if (!/^\/posts\/[^/]+\/$/.test(path)) return entry;
+    const html = readFileSync(resolve(root, '.' + path, 'index.html'), 'utf8');
+    const article = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(([, json]) => JSON.parse(json))
+      .find(item => item['@type'] === 'BlogPosting');
+    if (!article || article.mainEntityOfPage !== href || !article.datePublished)
+      throw new Error('Missing or mismatched article date: ' + href);
+    const day = article.dateModified ?? article.datePublished;
+    articles++;
+    return '<url><loc>' + href + '</loc>' + extra.replace(/<lastmod>[^<]*<\/lastmod>/g, '') +
+      '<lastmod>' + day + '</lastmod></url>';
+  }
 );
-
-writeFileSync(sitemapPath, updated, 'utf-8');
-const count = (xml.match(/<url>/g) || []).length;
-console.log(`[sitemap-lastmod] added <lastmod>${now}</lastmod> to ${count} urls`);
+if (!articles) throw new Error('No article URLs found in sitemap');
+writeFileSync(sitemap, xml);
+console.log('[sitemap] Editorial dates:', articles);
