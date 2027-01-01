@@ -73,8 +73,8 @@ const coverMap: Record<string, string> = {
                      src={post.data.cover || coverMap[post.data.category] || '/illustrations/cover-default.webp'}
                      alt="" loading="lazy" />
                 <div class="cat-list__body">
-                  <time datetime={post.data.pubDate.toISOString()} class="cat-list__date">
-                    {post.data.pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' })}
+                  <time datetime={post.data.pubDate.toISOString().slice(0, 10)} class="cat-list__date">
+                    {post.data.pubDate.toLocaleDateString('zh-CN', { timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit' })}
                   </time>
                   <h3 class="cat-list__title">{post.data.title}</h3>
                   {post.data.tags.length > 0 && (

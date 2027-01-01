@@ -61,8 +61,8 @@ const coverMap: Record<string, string> = {
                    alt="" loading="lazy" />
               <div class="post-list__body">
                 <span class="post-list__date">
-                  <time datetime={post.data.pubDate.toISOString()}>
-                    {post.data.pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}
+                  <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+                    {post.data.pubDate.toLocaleDateString('zh-CN', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })}
                   </time>
                   <span class="post-list__cat">{categoryLabels[post.data.category] || post.data.category}</span>
                 </span>

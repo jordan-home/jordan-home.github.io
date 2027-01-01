@@ -19,7 +19,13 @@ const categoryLabels: Record<string, string> = {
   philosophy: '哲学', misc: '随笔',
 };
 
-const dateFmt = post.data.pubDate.toLocaleDateString('zh-CN', {
+const day = (date: Date) => date.toISOString().slice(0, 10);
+const published = day(post.data.pubDate);
+const updated = post.data.updatedDate;
+if (updated && day(updated) < published) throw new Error('Revision before publication: ' + post.id);
+const modified = updated && day(updated) > published ? day(updated) : undefined;
+const format = (date: Date) => date.toLocaleDateString('zh-CN', {
+  timeZone: 'UTC',
   year: 'numeric', month: 'long', day: 'numeric'
 });
 
@@ -32,13 +38,15 @@ const next = idx > 0 ? allPosts[idx - 1] : null;
 ---
 
 <BaseLayout title={`${post.data.title} · Jordan の Words`}
+            article={{ headline: post.data.title, published, modified }}
             description={post.data.description}>
 
   <article class="post">
     <header class="post__head container">
       <p class="post__meta">
         <span class="post__cat">{categoryLabels[post.data.category]}</span>
-        <time datetime={post.data.pubDate.toISOString()}>{dateFmt}</time>
+        <time datetime={published}>发布于 {format(post.data.pubDate)}</time>
+        {updated && modified && <time datetime={modified}>更新于 {format(updated)}</time>}
       </p>
       <h1 class="post__title">{post.data.title}</h1>
       {post.data.description && (

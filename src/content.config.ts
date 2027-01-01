@@ -7,6 +7,8 @@ const posts = defineCollection({
     title: z.string(),
     pubDate: z.coerce.date(),
     description: z.string().optional(),
+    // Only set after a substantive editorial revision, never at build time.
+    updatedDate: z.coerce.date().optional(),
     category: z.enum(['technology', 'note', 'health', 'lifes', 'projects', 'literature', 'philosophy', 'misc']),
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
