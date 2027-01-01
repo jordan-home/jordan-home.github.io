@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-37fxchfa> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="让首页的山水画晚一点到，在 860 和 861 像素之间，找出一次容易漏掉的布局偏移。"><meta name="theme-color" content="#F5EFE0"><link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"><link rel="manifest" href="/manifest.json"><link rel="canonical" href="https://jordan-home.github.io/posts/hero-image-grid-layout-shift/"><title>图片写了宽高，为什么「读文章」按钮还会往下跑？ · Jordan の Words</title><!-- JSON-LD: Person schema（站点作者信息） --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jordan","url":"https://jordan-home.github.io/","description":"Jordan 的个人站点 — 记录技术、文学、哲学、AI 与生活的痕迹。","knowsAbout":["Web Development","AI","Writing","Psychology","Design"],"sameAs":["https://github.com/jordan-home","https://www.sweet-novel.net","https://petmona.app"]}</script><!-- 主题持久化（避免闪烁） --><script>
+      (function () {
+        const t = localStorage.getItem('theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script><!-- Open Graph --><meta property="og:title" content="图片写了宽高，为什么「读文章」按钮还会往下跑？ · Jordan の Words"><meta property="og:description" content="让首页的山水画晚一点到，在 860 和 861 像素之间，找出一次容易漏掉的布局偏移。"><meta property="og:image" content="https://jordan-home.github.io/illustrations/hero-shanhui.webp"><meta property="og:type" content="article"><meta property="article:published_time" content="2027-01-01"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"图片写了宽高，为什么「读文章」按钮还会往下跑？","mainEntityOfPage":"https://jordan-home.github.io/posts/hero-image-grid-layout-shift/","datePublished":"2027-01-01","author":{"@type":"Person","name":"Jordan","url":"https://jordan-home.github.io/"},"inLanguage":"zh-CN"}</script><meta property="og:url" content="https://jordan-home.github.io/posts/hero-image-grid-layout-shift/"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="图片写了宽高，为什么「读文章」按钮还会往下跑？ · Jordan の Words"><meta name="twitter:description" content="让首页的山水画晚一点到，在 860 和 861 像素之间，找出一次容易漏掉的布局偏移。"><meta name="twitter:image" content="https://jordan-home.github.io/illustrations/hero-shanhui.webp"><link rel="stylesheet" href="/assets/about.BgIbHtoC.css">
+<style>.post[data-astro-cid-egg7nqdx]{padding:var(--sp-8) 0}.post__head[data-astro-cid-egg7nqdx]{text-align:center;margin-bottom:var(--sp-7)}.post__meta[data-astro-cid-egg7nqdx]{display:flex;gap:var(--sp-4);justify-content:center;font-size:var(--fs-xs);color:var(--ink-fade);margin:0 0 var(--sp-5)}.post__cat[data-astro-cid-egg7nqdx]{padding:2px 10px;background:var(--cinnabar);color:var(--paper);border-radius:var(--r-sm)}.post__title[data-astro-cid-egg7nqdx]{font-size:var(--fs-3xl);margin:0 0 var(--sp-4);line-height:var(--lh-snug)}.post__desc[data-astro-cid-egg7nqdx]{font-size:var(--fs-md);color:var(--ink-soft);line-height:var(--lh-loose);margin:0 0 var(--sp-5);font-style:italic}.post__rule[data-astro-cid-egg7nqdx]{width:80px;height:28px;border:0;background:url(/illustrations/divider-bamboo.svg) no-repeat center / contain;margin:var(--sp-6) auto 0}.post__tags[data-astro-cid-egg7nqdx]{margin-top:var(--sp-7);display:flex;flex-wrap:wrap;gap:var(--sp-2)}.post__tags[data-astro-cid-egg7nqdx] .tag[data-astro-cid-egg7nqdx]{font-size:var(--fs-xs);padding:4px 12px;background:var(--paper-warm);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink-soft)}.post-nav[data-astro-cid-egg7nqdx]{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-top:var(--sp-7);padding-top:var(--sp-7);border-top:1px solid var(--line)}.post-nav__link[data-astro-cid-egg7nqdx]{display:block;padding:var(--sp-4);background:var(--paper-warm);border:1px solid var(--line);border-radius:var(--r-md);color:var(--ink);transition:all var(--dur-fast) var(--ease-soft)}.post-nav__link[data-astro-cid-egg7nqdx]:hover{border-color:var(--cinnabar);background:var(--paper)}.post-nav__link--next[data-astro-cid-egg7nqdx]{text-align:right}.post-nav__kicker[data-astro-cid-egg7nqdx]{display:block;font-size:var(--fs-xs);color:var(--ink-fade);margin-bottom:var(--sp-2)}.post-nav__title[data-astro-cid-egg7nqdx]{display:block;font-size:var(--fs-base);font-weight:500}@media(max-width:860px){.post__title[data-astro-cid-egg7nqdx]{font-size:var(--fs-2xl)}.post__body[data-astro-cid-egg7nqdx] h2{font-size:var(--fs-lg)}.post__body[data-astro-cid-egg7nqdx] h3{font-size:var(--fs-md)}.post__desc[data-astro-cid-egg7nqdx]{font-size:var(--fs-base)}}@media(max-width:640px){.post[data-astro-cid-egg7nqdx]{padding:var(--sp-6) 0}.post__head[data-astro-cid-egg7nqdx]{margin-bottom:var(--sp-5)}.post__title[data-astro-cid-egg7nqdx]{font-size:var(--fs-xl)}.post__meta[data-astro-cid-egg7nqdx]{flex-wrap:wrap;gap:var(--sp-2)}.post-nav[data-astro-cid-egg7nqdx]{grid-template-columns:1fr}.post__body[data-astro-cid-egg7nqdx] pre{font-size:var(--fs-xs);padding:var(--sp-4)}}@media(max-width:480px){.post__title[data-astro-cid-egg7nqdx]{font-size:var(--fs-lg)}.post__rule[data-astro-cid-egg7nqdx]{width:60px;height:20px;margin-top:var(--sp-5)}.post__body[data-astro-cid-egg7nqdx] blockquote{padding:var(--sp-3) var(--sp-4)}}
+</style></head> <body data-astro-cid-37fxchfa> <a class="skip-link" href="#main" data-astro-cid-37fxchfa>跳到正文</a> <header class="site-header" data-astro-cid-37fxchfa> <div class="container site-header__inner" data-astro-cid-37fxchfa> <a href="/" class="brand" aria-label="Jordan の Words" data-astro-cid-37fxchfa> <img src="/illustrations/seal-red-120.webp" alt="" class="brand__seal" width="36" height="36" data-astro-cid-37fxchfa> <span class="brand__name" data-astro-cid-37fxchfa>Jordan <span class="brand__name-aux" data-astro-cid-37fxchfa>の</span> Words</span> </a> <nav class="nav" aria-label="主导航" data-astro-cid-37fxchfa> <ul data-astro-cid-37fxchfa> <li data-astro-cid-37fxchfa> <a href="/" class="nav__link" data-astro-cid-37fxchfa> 首页 </a> </li><li data-astro-cid-37fxchfa> <a href="/posts" class="nav__link is-active" data-astro-cid-37fxchfa> 文字 </a> </li><li data-astro-cid-37fxchfa> <a href="/projects" class="nav__link" data-astro-cid-37fxchfa> 作品 </a> </li><li data-astro-cid-37fxchfa> <a href="/about" class="nav__link" data-astro-cid-37fxchfa> 关于 </a> </li><li data-astro-cid-37fxchfa> <a href="/contact" class="nav__link" data-astro-cid-37fxchfa> 联系 </a> </li> </ul> </nav> <button class="theme-toggle" type="button" aria-label="切换主题" data-theme-toggle data-astro-cid-37fxchfa> <span class="theme-toggle__icon" data-theme-icon data-astro-cid-37fxchfa>☾</span> </button> </div> </header> <main id="main" data-astro-cid-37fxchfa>  <article class="post" data-astro-cid-egg7nqdx> <header class="post__head container" data-astro-cid-egg7nqdx> <p class="post__meta" data-astro-cid-egg7nqdx> <span class="post__cat" data-astro-cid-egg7nqdx>技术</span> <time datetime="2027-01-01" data-astro-cid-egg7nqdx>发布于 2027年1月1日</time>  </p> <h1 class="post__title" data-astro-cid-egg7nqdx>图片写了宽高，为什么「读文章」按钮还会往下跑？</h1> <p class="post__desc" data-astro-cid-egg7nqdx>让首页的山水画晚一点到，在 860 和 861 像素之间，找出一次容易漏掉的布局偏移。</p> <hr class="post__rule" data-astro-cid-egg7nqdx> </header> <div class="post__body prose-container prose" data-astro-cid-egg7nqdx> <p>把浏览器窗口拉宽一个像素，按钮就不跑了。</p>
+<p>这是我用这个博客的<a href="/">首页</a>做的一次小实验。旧版在 860 像素宽的窗口里，等山水画加载完，「读 · 文章」按钮往下挪了 360 像素。把窗口调到 861 像素，再来一遍，按钮纹丝不动。两次用的是同一张图。</p>
+<p>如果只看加载完的页面，两边都挺好看。</p>
+<h2 id="先让山水画在门外等一等">先让山水画在门外等一等</h2>
+<p>要重现这个问题，不必把整条网速调慢。字体、样式和图片一起迟到，反倒不容易看清是谁挤走了按钮。</p>
+<p>我把首页<a href="https://github.com/jordan-home/jordan-home.github.io/tree/cc65d1080567e2f837110a523c76bd7facba2bfe">修改前</a>和<a href="https://github.com/jordan-home/jordan-home.github.io/tree/be60fb6ca7e42a8d30994d042a9e3055db7dc3de">修改后</a>的静态文件放到本地，用 Chromium 暂时扣住山水画这一个请求。等字体就绪、页面排好后，记下画框的宽高和按钮上沿的位置。然后放行图片，等它解码、页面重新排好，再量一次。每次都从页面顶端开始，不滚动。</p>
+<p>下面是旧版的结果。单位是 CSS 像素，数字取整。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="right">窗口宽</th><th align="right">画框高度变化</th><th align="right">按钮下移</th></tr></thead><tbody><tr><td align="right">320</td><td align="right">0 → 288</td><td align="right">288</td></tr><tr><td align="right">390</td><td align="right">0 → 358</td><td align="right">358</td></tr><tr><td align="right">860</td><td align="right">0 → 360</td><td align="right">360</td></tr><tr><td align="right">861</td><td align="right">0 → 364</td><td align="right">0</td></tr><tr><td align="right">1440</td><td align="right">0 → 460</td><td align="right">35</td></tr></tbody></table>
+<p>最值得再看一眼的是 861 那行。按钮没动，画框却还是从零长了出来。只盯着按钮，我就会把这次检查记成通过。</p>
+<h2 id="一个像素换了一种排法">一个像素，换了一种排法</h2>
+<p>首页在 860 像素及以下排成一列，画在上，字和按钮在下。画框多高，下面的内容就得让出多高的位置。</p>
+<p>从 861 像素起，字在左，画在右，两边垂直居中。这个宽度下，左边的文字已经撑起了整行，右边填进一张画也不用把行撑高。到了更宽的桌面，画能长到 460 像素，比左栏还高，于是左栏跟着重新居中，按钮又动了一点。</p>
+<p>那张画的标签里一直写着 <code>width="640" height="640"</code>。这两个数字告诉浏览器它是正方形。可旧版画框只写了宽度上限和左右自动外边距，里面的图又要按画框宽度的 100% 来排。图片还没回来时，量到的框是 <strong>0 × 0</strong>。有了比例，拿零去乘，还是零。</p>
+<h2 id="倒回去只改一行">倒回去，只改一行</h2>
+<p>在<a href="https://github.com/jordan-home/jordan-home.github.io/pull/35/files">这次修订</a>里，我给画框明确了宽度和比例，图片在框里完整显示。简化后是这样：</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="color:#6F42C1">.hero__art</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">  width</span><span style="color:#24292E">: </span><span style="color:#005CC5">100</span><span style="color:#D73A49">%</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">  min-width</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">  max-width</span><span style="color:#24292E">: </span><span style="color:#005CC5">460</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">  aspect-ratio</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">  margin</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#005CC5"> auto</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">.hero__art</span><span style="color:#22863A"> img</span><span style="color:#6F42C1">:first-child</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">  width</span><span style="color:#24292E">: </span><span style="color:#005CC5">100</span><span style="color:#D73A49">%</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">  height</span><span style="color:#24292E">: </span><span style="color:#005CC5">100</span><span style="color:#D73A49">%</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">  object-fit</span><span style="color:#24292E">: </span><span style="color:#005CC5">contain</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre>
+<p>小屏仍然把画框限制在 360 像素以内。用同样的方法复测，五种宽度下，放行图片前后，画框尺寸、标题和按钮上沿的位置都没变。</p>
+<p>我还想知道，究竟是哪一行起了作用。于是退回旧版，保留图片原来的宽高属性和 <code>height: auto</code>，只给画框补了一行 <code>width: 100%</code>。五种宽度也都稳住了。</p>
+<p>这让我改了排查顺序。下次碰到类似问题，我会先看图片回来之前，<strong>外面那层框有多宽</strong>。如果图片本身已提供正确比例，明确容器宽度可能就够了。这里保留正方形画框，是因为首页这幅画的版面已经定了。换成一组横竖都有的旅行照片，我会让每张图按自己的比例展开。</p>
+<h2 id="在自己的页面上试一次">在自己的页面上试一次</h2>
+<p>在开发者工具里暂时阻止目标图片的请求，刷新页面。在 Chrome 的「元素」面板选中你担心会被挤走的按钮，在控制台运行 <code>$0.getBoundingClientRect().top</code>，再选中图片外框看它的尺寸。解除阻止，保持相同窗口宽度、字号和滚动位置，刷新后再量。左右分栏切成上下排列的那个宽度，两边各测一次。</p>
+<p>阻止请求可能触发破图或备用图，所以这一步只用来找线索。要确认真实加载时发生了什么，可以在 <a href="https://developer.chrome.com/docs/devtools/performance/reference#layout-shifts">Chrome 性能面板</a>录一次刷新，沿着布局偏移记录回看前后的画面。</p>
+<p>上表的 358 是一个按钮移动的距离，不能拿来当整页的 <a href="https://web.dev/articles/optimize-cls">CLS 分数</a>。对我来说，这次最有用的验收标准更直观：山水可以慢慢显出来，读者已经瞄准的按钮，得留在原地。</p> </div> <footer class="post__tags prose-container" data-astro-cid-egg7nqdx> <span class="tag" data-astro-cid-egg7nqdx>#前端</span><span class="tag" data-astro-cid-egg7nqdx>#CSS</span><span class="tag" data-astro-cid-egg7nqdx>#浏览器</span><span class="tag" data-astro-cid-egg7nqdx>#性能优化</span> </footer> </article> <nav class="post-nav container" data-astro-cid-egg7nqdx> <a href="/posts/comic-reader-performance-accessibility" class="post-nav__link post-nav__link--prev" data-astro-cid-egg7nqdx> <span class="post-nav__kicker" data-astro-cid-egg7nqdx>← 上一篇</span> <span class="post-nav__title" data-astro-cid-egg7nqdx>一部22页漫画，怎样做成轻量又好读的网页？</span> </a>  </nav>  </main> <footer class="site-footer" data-astro-cid-37fxchfa> <div class="container site-footer__inner" data-astro-cid-37fxchfa> <p class="site-footer__sig deco" data-astro-cid-37fxchfa>每一个不曾起舞的日子，都是对生命的辜负</p> <p class="site-footer__meta fade" data-astro-cid-37fxchfa>© 2020 – 2026 Jordan · Built with Astro</p> <p class="site-footer__meta fade" data-astro-cid-37fxchfa> <a href="/contact" class="site-footer__contact" data-astro-cid-37fxchfa>联系 Jordan</a> </p> </div> </footer> <!-- 浮动联系按钮 --> <a href="/contact" class="contact-fab" aria-label="联系 Jordan" data-astro-cid-37fxchfa>
+✉
+</a> <script type="module">const c=document.querySelector("[data-theme-toggle]"),o=document.querySelector("[data-theme-icon]"),n=()=>{const t=document.documentElement.getAttribute("data-theme");o.textContent=t==="dark"?"☼":"☾"};n();c?.addEventListener("click",()=>{const e=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",e),localStorage.setItem("theme",e),n()});</script> </body> </html>
